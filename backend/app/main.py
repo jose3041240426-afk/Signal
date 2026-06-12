@@ -6,7 +6,12 @@ import pickle
 import threading
 import numpy as np
 import cv2
-import mediapipe as mp
+try:
+    import mediapipe as mp
+except Exception:
+    mp = None
+    import logging
+    logging.getLogger(__name__).warning('mediapipe unavailable due to protobuf/TensorFlow version conflict')
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.responses import StreamingResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -138,9 +143,13 @@ class CameraManager:
         self.word_recorded_sequences = []
         self.word_frame_counter = 0
 
-        # MediaPipe Hands
-        self.mp_hands = mp.solutions.hands
-        self.mp_drawing = mp.solutions.drawing_utils
+        # MediaPipe Hands (optional)
+        if mp is not None:
+            self.mp_hands = mp.solutions.hands
+            self.mp_drawing = mp.solutions.drawing_utils
+        else:
+            self.mp_hands = None
+            self.mp_drawing = None
         self.hands = None
 
         # Latest encoded JPEG frame for streaming
@@ -172,7 +181,8 @@ class CameraManager:
             self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
             self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
             load_lsm_model()
-            self.hands = self.mp_hands.Hands(
+            if self.mp_hands is not None:
+                self.hands = self.mp_hands.Hands(
                 static_image_mode=False,
                 max_num_hands=2,
                 min_detection_confidence=0.5,

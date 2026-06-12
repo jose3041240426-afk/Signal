@@ -2,6 +2,18 @@ INSTRUCCIONES PARA EJECUTAR EL PROYECTO LSM
 =============================================
 
 PREREQUISITOS
+
+PRIMERA VEZ
+-----------
+
+- Sigue todos los pasos de instalación y configuración descritos a continuación. Esta es la primera vez que ejecutas el proyecto, así que asegúrate de crear y activar el entorno virtual, instalar dependencias tanto de Python como de Node.js, y generar los modelos entrenando con los datos provistos.
+
+YA TENGO TODO PREPARADO
+-----------------------
+
+- Si ya tienes el entorno virtual activo y las dependencias instaladas, simplemente inicia el backend y el frontend usando los comandos de ejecución indicados en la sección "EJECUCIÓN DEL PROYECTO".
+
+PREREQUISITOS
 -------------
 
 - Python 3.10 o superior (recomendado: 3.10 - 3.11)

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import Checkbox from "@/components/ui/checkbox";
+import Radio from "@/components/Radio";
 
 const BACKEND = "http://localhost:8000";
 
@@ -318,12 +319,14 @@ const lastSpokenLetterRef = useRef("");
         minHeight: "100vh",
         background: "linear-gradient(to bottom, #0a2540, #4a90e2)",
         display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        padding: "2rem",
+        flexDirection: "row",
         fontFamily: "'Segoe UI', Roboto, system-ui, sans-serif",
         color: "#ffffff",
       }}>
+      <div style={{ flexShrink: 0, paddingTop: "2rem", paddingLeft: "1rem" }}>
+        <Radio />
+      </div>
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", padding: "2rem" }}>
       {/* Header */}
       <header style={{ textAlign: "center", marginBottom: "2rem", position: "relative", width: "100%", maxWidth: "1100px" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "1rem" }}>
@@ -624,6 +627,7 @@ const lastSpokenLetterRef = useRef("");
           </div>
         </div>
       )}
+    </div>
     </div>
   );
 }
